@@ -4,7 +4,35 @@
      box-sizing: border-box;
  }
 
+.skip-link{
+    position: absolute;
+    left: 1rem;
+    top: 0.75rem;
+    background: #fff;
+    color: #0b6b2a;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+    transform: translateY(-120%);
+    transition: transform .18s ease;
+    z-index: 2000;
+}
+.skip-link:focus{
+    transform: translateY(0);
+    outline: none;
+}
 
+/* Garantir foco visível */
+a:focus, button:focus, input:focus {
+    outline: 3px solid rgba(7,168,37,0.22);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+/* Mobile nav aberto (script adiciona .open) */
+nav.open ul{
+    display:flex;
+}
 
  body {
      font-family: Arial, sans-serif;
@@ -314,3 +342,124 @@
      background: #f5f5f5;
      margin-top: 3rem;
  }
+
+ /* Variáveis padrão */
+:root{
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --text: #222222;
+  --muted: #666666;
+  --primary: #07a825;
+  --accent: #ff7a18;
+  --focus-outline: 3px solid rgba(7,168,37,0.22);
+  --btn-bg: linear-gradient(90deg,var(--accent), var(--primary));
+}
+
+/* Suporte a preferência do sistema: dark */
+@media (prefers-color-scheme: dark) {
+  :root{
+    --bg: #0b0b0c;
+    --surface: #0f1112;
+    --text: #eaeaea;
+    --muted: #bdbdbd;
+    --primary: #66e07a;
+    --accent: #ff9b3b;
+    --focus-outline: 3px solid rgba(102,224,122,0.22);
+  }
+}
+
+/* Classe para forçar modo escuro */
+.theme-dark {
+  --bg: #0b0b0c;
+  --surface: #0f1112;
+  --text: #eaeaea;
+  --muted: #bdbdbd;
+  --primary: #66e07a;
+  --accent: #ff9b3b;
+  --focus-outline: 3px solid rgba(102,224,122,0.30);
+}
+
+/* Classe para alto contraste (acessibilidade) */
+.theme-high-contrast {
+  --bg: #000000;
+  --surface: #000000;
+  --text: #ffffff;
+  --muted: #ffffff;
+  --primary: #ffff00; /* amarelo vívido */
+  --accent: #00ffff;  /* ciano vívido */
+  --focus-outline: 4px solid #ffff00;
+  --btn-bg: none;
+}
+
+/* Aplicar variáveis ao layout */
+html, body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+header, footer, section {
+  background-color: var(--surface);
+}
+
+/* Ajustes específicos para alto contraste */
+.theme-high-contrast .hero {
+  background: none !important;
+  background-color: #000;
+  color: var(--text);
+}
+
+.theme-high-contrast a, .theme-high-contrast .btn-primary {
+  color: var(--text);
+  background: none;
+  border: 2px solid var(--primary);
+  box-shadow: none;
+}
+
+/* Foco mais evidente para acessibilidade */
+:focus {
+  outline: var(--focus-outline) !important;
+  outline-offset: 3px;
+  box-shadow: none !important;
+}
+
+/* Reduzir animações para usuários que preferem menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}
+
+/* Barra de controle de temas (injetada pelo script) */
+.theme-controls {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  gap: 0.5rem;
+  z-index: 2200;
+}
+.theme-controls button{
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid rgba(255,255,255,0.06);
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight:600;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+}
+.theme-controls button[aria-pressed="true"]{
+  border-color: var(--primary);
+  background: linear-gradient(90deg,var(--accent), var(--primary));
+  color: #fff;
+}
+
+/* Classe para forçar modo claro */
+.theme-light {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --text: #222222;
+  --muted: #666666;
+  --primary: #07a825;
+  --accent: #ff7a18;
+  --focus-outline: 3px solid rgba(7,168,37,0.22);
+  --btn-bg: linear-gradient(90deg,var(--accent), var(--primary));
+}

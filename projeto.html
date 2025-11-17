@@ -8,19 +8,29 @@
 </head>
 
 <body>
-    
+    <!-- Skip link para pular direto ao conteúdo -->    
+ <a class="skip-link" href="#main">Ir para o conteúdo</a>
+
+    <!-- Header -->
     <header>
-        <nav>
+        <nav role="navigation" aria-label="Menu principal">
             <div class="logo">ONG AJUDANIMAL</div>
-            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
-            <ul id="navMenu">
-                <li class="link"><a href="index.html" class="active">Inicio</a></li>
-                <li class="link"><a href="projeto.html">Nossos Projetos</a></li>
-                <li class="link"><a href="cadastro.html">Cadastre-se</a></li>
+
+            <!-- botão do menu (acessível) -->
+            <button id="menuToggle" class="menu-toggle" aria-expanded="false" aria-controls="navMenu" aria-label="Abrir menu">
+                ☰
+            </button>
+
+            <!-- menu principal -->
+            <ul id="navMenu" role="menubar">
+                <li class="link" role="none"><a role="menuitem" tabindex="0" href="index.html" class="active">Início</a></li>
+                <li class="link" role="none"><a role="menuitem" tabindex="0" href="projeto.html">Nossos Projetos</a></li>
+                <li class="link" role="none"><a role="menuitem" tabindex="0" href="cadastro.html">Cadastre-se</a></li>
             </ul>
         </nav>
     </header>
-    
+
+    <main id="main" tabindex="-1">
     
     <section class="hero">
         <div class="hero-content">
@@ -91,4 +101,5 @@
         <p>&copy; <strong><em>2025 ONG AJUDANIMAL</em></strong></p>
     </footer>
 </body>
+<script src="script.js"></script>
 </html>

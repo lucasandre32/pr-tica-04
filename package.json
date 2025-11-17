@@ -1,0 +1,17 @@
+{
+  "name": "ajudaanimal",
+  "version": "1.0.0",
+  "private": false,
+  "devDependencies": {
+    "clean-css-cli": "^5.8.0",
+    "terser": "^5.18.0",
+    "html-minifier-terser": "^7.0.0"
+  },
+  "scripts": {
+    "install-deps": "npm install",
+    "min:css": "cleancss -O2 --compatibility=\"*\" -o style.min.css style.css",
+    "min:js": "terser script.js -c -m -o script.min.js --source-map \"root='.'\"",
+    "min:html": "html-minifier-terser --collapse-whitespace --remove-comments --remove-optional-tags --remove-redundant-attributes --use-short-doctype --minify-css true --minify-js true -o index.min.html index.html && html-minifier-terser --collapse-whitespace --remove-comments --remove-optional-tags --remove-redundant-attributes --use-short-doctype --minify-css true --minify-js true -o cadastro.min.html cadastro.html",
+    "min": "npm run min:css && npm run min:js && npm run min:html"
+  }
+}

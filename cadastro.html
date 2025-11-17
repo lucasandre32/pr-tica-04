@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CADASTRO DE USUÁRIO</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">ONG AJUDANIMAL</div>
+            <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+            <ul id="navMenu">
+                <li class="link"><a href="index.html" class="active">Inicio</a></li>
+                <li class="link"><a href="projeto.html">Nossos Projetos</a></li>
+                <li class="link"><a href="cadastro.html">Cadastre-se</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Juntos Pela Causa Animal: Resgate, Adoção e Esperança</h1>
+            <a href="cadastro.html" class="btn-primary">Quero Ajudar</a>
+        </div>
+    </section>
+    </section>
+
+    <!-- Formulário de Cadastro -->
+    <main>
+        <section class="signup-section">
+            <h2>Cadastro de Voluntários</h2>
+          <div class="success-message" id="successMessage">
+                ✅ Cadastro realizado com sucesso! Entraremos em contato em breve.
+            </div>
+            <form id="volunteerForm" onsubmit="handleSubmit(event)">
+                <fieldset>
+                    <legend>Dados Pessoais</legend>
+                    <div class="form-group">
+                        <label for="nome">Nome Completo *</label>
+                        <input type="text" id="nome" name="nome" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">E-mail *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefone">Telefone *</label>
+                        <input type="tel" id="telefone" name="telefone" placeholder="(11) 99999-9999" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="idade">Idade *</label>
+                        <input type="number" id="idade" name="idade" min="16" max="100" required>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Disponibilidade</legend>
+                    <div class="form-group">
+                        <label for="disponibilidade">Quando você pode ajudar? *</label>
+                        <select id="disponibilidade" name="disponibilidade" required>
+                            <option value="">Selecione...</option>
+                            <option value="fins-de-semana">Fins de semana</option>
+                            <option value="dias-uteis">Dias úteis</option>
+                            <option value="flexivel">Horário flexível</option>
+                            <option value="pontual">Ações pontuais</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="em que posso ajudar">Em que posso ajudar? *</label>
+                        <select id="em que posso ajudar" name="em que posso ajudar" required>
+                            <option value="">Selecione...</option>
+                            <option value="adoção">Adoção</option>
+                            <option value="doação">Doação de Mantimentos</option>
+                            <option value="indicação">Indicação de abrigos ou possíveis adotantes</option>
+                            <option value="administrativo">Apoio Administrativo</option>
+                            <option value="qualquer">Qualquer área</option>
+                        </select>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Informações Adicionais</legend>
+                    <div class="form-group">
+                        <label for="experiencia">Você já participou de ações voluntárias antes?</label>
+                        <textarea id="experiencia" name="experiencia" placeholder="Conte-nos sobre sua experiência..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="motivacao">Por que você quer ajudar a salvar vidas animais?</label>
+                        <textarea id="motivacao" name="motivacao" placeholder="Compartilhe sua motivação..."></textarea>
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="btn-primary">Enviar Cadastro</button>
+            </form>
+           
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <h3>Contate-nos:</h3>
+        <p><strong>Telefone:</strong> 32 3251-0988</p>
+        <p><strong>Whatszap:</strong> 32 99151-3022</p>
+        <p><strong>Email:</strong> contato@ajudaanimal_doar.com.br</p>
+        <p><strong>Instagram:</strong><em> @ajudanimal_ong</em></p>
+        <p><strong>Endereço:</strong> Rua Coronel Dávila, 147 - Bairro Futuro, Santos Dumont-MG. CEP: 36240-000.</p>
+        <p>&copy; <strong><em>2025 ONG AJUDANIMAL</em></strong></p>
+    </footer>
+
+</body>
+
+</html>
